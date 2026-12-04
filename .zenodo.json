@@ -1,0 +1,12 @@
+{
+  "title": "Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11: Resolution-Limited Census, 3sigma_MAD Catalog, and Environmental Drivers",
+  "upload_type": "software",
+  "description": "Automated photometric pipeline and N=764 edge-on disk corrugation catalog accompanying Lindstrom (2026, A&A).",
+  "creators": [
+    {
+      "name": "Lindstr\u00f8m, Hans E. P.",
+      "orcid": "0009-0004-8864-5459"
+    }
+  ],
+  "license": "MIT"
+}
