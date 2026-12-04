@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this pipeline or catalog, please cite the accompanying Astronomy & Astrophysics paper."
+title: "Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11: Resolution-Limited Census, 3sigma_MAD Catalog, and Environmental Drivers"
+authors:
+  - family-names: "Lindstrøm"
+    given-names: "Hans E. P."
+    orcid: "https://orcid.org"
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com"

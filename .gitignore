@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.fits
+*.fits.gz
+data/fits_cutouts_dr11/
+data/aligned_clean_cubes/
+data/diagnostic_pdfs/
+.DS_Store
+Thumbs.db
