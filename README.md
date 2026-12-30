@@ -1,6 +1,6 @@
 # Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11
 
-Automated photometric pipeline and machine-readable catalogue accompanying **Lindstrøm (2026)** (*Astronomy & Astrophysics*): *"Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11: Resolution-Limited Angular-Diameter-Selected Sample, Calibrated Catalogue, and Morphological and Environmental Controls"*.
+Automated photometric pipeline and machine-readable catalogue accompanying **Lindstrøm (2027)** (*Astronomy & Astrophysics*): *"Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11: Resolution-Limited Angular-Diameter-Selected Sample, Calibrated Catalogue, and Morphological and Environmental Controls"*.
 
 ## Sample & Frozen Pipeline Summary
 - **Selected Sample:** $N = 764$ edge-on spirals ($D \le 71.6~\mathrm{Mpc}$, $D_{25} \ge 150~\mathrm{px}$, $i \ge 85^\circ$ for $q_0 = 0.20$).
@@ -12,5 +12,6 @@ Automated photometric pipeline and machine-readable catalogue accompanying **Lin
   - `Null` (sub-threshold or $m=1$ warp-like): $710$ ($450$ clean-QC)
 
 ## Repository Structure
+- `code/step1_build_master_sample.py`, `code/step2_download_dr11_cubes.py`, `code/step3_preprocess_cube.py`: Sample selection, DR11 cutout retrieval, nuclear centering, Fourier--Laguerre alignment, star/BPX masking, and Step 3 QC guards.
 - `code/`: Frozen v2.1 extraction (`step4_v21_frozen.py`), 3,800-mock injection-recovery & perturbation suite (`validate_issue1_mc3_mc10.py`), blind visual audit (`generate_blind_visual_audit.py`), selection function (`MC9_sample_selection_function.py`), mechanism tests (`MC12_mechanism_tests.py`), controlled statistics (`run_controlled_statistics.py`), and publication figures/tables.
-- `catalog/CDS_DESI_DR11_Corrugations_N764.csv`: Complete $N = 764$ machine-readable catalogue ($112$ columns; schema documented in `catalog/README_CDS.md`).
+- `catalog/CDS_DESI_DR11_Corrugations_N764.csv`: Complete $N = 764$ machine-readable catalogue ($112$ columns; schema documented in `catalog/ReadMe`).
