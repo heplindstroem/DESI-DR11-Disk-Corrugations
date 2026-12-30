@@ -189,13 +189,15 @@ def generate_paper_figures(df, figs_dir):
     fig.subplots_adjust(wspace=0.28, bottom=0.15, top=0.88, left=0.08, right=0.97)
 
     ax1 = axes.flat.__getitem__(0)
-    bins_az = np.linspace(0.0, min(1.5, df["M7_Tractor_Amp_kpc"].quantile(0.99) + 0.1), 28)
+    bins_az = np.linspace(0.0, 0.46, 24)
     ax1.hist(null_df["M7_Tractor_Amp_kpc"].dropna(), bins=bins_az, alpha=0.55, color="slategray", label="Null Disks")
     if len(ab_df) > 0:
         ax1.hist(ab_df["M7_Tractor_Amp_kpc"].dropna(), bins=bins_az, alpha=0.80, color="crimson", label="Grade A/B Waves")
     ax1.axvline(0.20, color="navy", ls="--", lw=1.4, label="200 pc Full-Volume Floor")
+    ax1.set_yscale("log")
+    ax1.set_ylim(0.8, 600)
     ax1.set_xlabel("Vertical Wave Amplitude $A_z$ [kpc]", fontsize=10)
-    ax1.set_ylabel("Galaxy Count", fontsize=10)
+    ax1.set_ylabel("Galaxy Count (log scale)", fontsize=10)
     ax1.set_title("(a) Physical Wave Amplitude Distribution", fontsize=10.5, fontweight="bold")
     ax1.legend(fontsize=8.5)
     ax1.grid(True, alpha=0.2)
@@ -222,9 +224,9 @@ def generate_paper_figures(df, figs_dir):
 
     groups = [
         ("Isolated\n($N_{comp}=0$)", df["M6_Companions_100kpc"] == 0),
-        (r"Companion\n($N_{\mathrm{comp}} \geq 1$)", df["M6_Companions_100kpc"] >= 1),
-        ("Unbuckled\n(Other)", df["BPX_Class"] == "Other"),
-        ("Buckled BPX\n(Box/Peanut/X)", df["BPX_Class"].isin(["Box", "Peanut", "X-shaped"]))
+        ("Companion\n($N_{\\mathrm{comp}} \\geq 1$)", df["M6_Companions_100kpc"] >= 1),
+        ("Non-BPX Bulge\n(Other)", df["BPX_Class"] == "Other"),
+        ("BPX Bulge\n(Box/Peanut/X)", df["BPX_Class"].isin(["Box", "Peanut", "X-shaped"]))
     ]
     labels = [lbl for lbl, _ in groups]
     rates = [
@@ -235,8 +237,8 @@ def generate_paper_figures(df, figs_dir):
     bars = ax.bar(labels, rates, color=colors, edgecolor="black", width=0.55)
     for bar, r_val in zip(bars, rates):
         ax.text(bar.get_x() + bar.get_width() / 2.0, r_val + 0.8, f"{r_val:.1f}%", ha="center", fontsize=9, fontweight="bold")
-    ax.set_ylabel("Confirmed Grade A/B Incidence Rate [%]", fontsize=10)
-    ax.set_title("Corrugation Incidence by Environment and Bulge Morphology", fontsize=10.5, fontweight="bold")
+    ax.set_ylabel("Confirmed Grade A/B Detection Rate [%]", fontsize=10)
+    ax.set_title("Corrugation Detection Rate by Environment and Bulge Morphology", fontsize=10.5, fontweight="bold")
     ax.set_ylim(0, max(rates + [10.0]) * 1.22)
     ax.grid(axis="y", alpha=0.25)
 

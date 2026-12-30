@@ -1,0 +1,157 @@
+Title: Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11: 
+       Resolution-Limited Angular-Diameter-Selected Sample, Calibrated Catalog, 
+       and Morphological and Environmental Controls
+Authors: Lindstroem H.E.P.
+Table: CDS_DESI_DR11_Corrugations_N764.csv
+================================================================================
+File Summary:
+--------------------------------------------------------------------------------
+ FileName                              Lrecl  Records  Explanations
+--------------------------------------------------------------------------------
+ReadMe                                    80        .  This file
+CDS_DESI_DR11_Corrugations_N764.csv     1642      764  Full N=764 DESI DR11 edge-on corrugation catalog (112 columns)
+================================================================================
+See also:
+  https://github.com/heplindstroem/DESI-DR11-Disk-Corrugations : Pipeline & code
+  https://doi.org/10.5281/zenodo.24808025 : Permanent Zenodo software/data archive
+================================================================================
+Byte-by-byte Description of file: CDS_DESI_DR11_Corrugations_N764.csv
+--------------------------------------------------------------------------------
+ Col  Format Units       Label                     Explanations
+--------------------------------------------------------------------------------
+   1  I7     ---         01_SGA_ID                 Unique SGA-2020 galaxy identifier (SGA_ID)
+   2  A16    ---         02_SGA_GALAXY             SGA-2020 galaxy designation string (SGA_GALAXY)
+   3  A25    ---         03_GALAXY                 Primary literature/HyperLEDA galaxy name (GALAXY)
+   4  I7     ---         04_PGC                    HyperLEDA Principal Galaxies Catalog identifier (PGC)
+   5  F11.7  deg         05_RA_LEDA                HyperLEDA J2000 right ascension (RA_LEDA)
+   6  F11.7  deg         06_EC_LEDA                HyperLEDA J2000 declination (DEC_LEDA)
+   7  A8     ---         07_MORPHTYPE              HyperLEDA morphological Hubble/de Vaucouleurs type (MORPHTYPE)
+   8  F6.2   deg         08_PA_LEDA                HyperLEDA major-axis position angle, E of N (PA_LEDA)
+   9  F8.5   arcmin      09_D25_LEDA               HyperLEDA major-axis diameter at 25 mag/arcsec2 isophote (D25_LEDA)
+  10  F9.7   ---         10_BA_LEDA                HyperLEDA minor-to-major axis ratio b/a at D25 (BA_LEDA)
+  11  F10.8  ---         11_Z_LEDA                 HyperLEDA heliocentric redshift (Z_LEDA)
+  12  F8.5   mag/arcsec2 12_SB_D25_LEDA            HyperLEDA mean B-band surface brightness within D25 (SB_D25_LEDA)
+  13  F6.3   mag         13_MAG_LEDA               HyperLEDA total apparent B-band magnitude (MAG_LEDA)
+  14  A1     ---         14_BYHAND                 SGA-2020 manual visual inspection flag: T=True, F=False (BYHAND)
+  15  A13    ---         15_REF                    SGA-2020 parent source catalog reference code (REF)
+  16  I6     ---         16_GROUP_ID               SGA-2020 galaxy group identifier (GROUP_ID)
+  17  A25    ---         17_GROUP_NAME             SGA-2020 galaxy group primary name (GROUP_NAME)
+  18  I2     ---         18_GROUP_MULT             SGA-2020 galaxy group multiplicity, member count (GROUP_MULT)
+  19  A1     ---         19_GROUP_PRIMARY          SGA-2020 group primary member flag: T=True, F=False (GROUP_PRIMARY)
+  20  F11.7  deg         20_GROUP_RA               SGA-2020 group J2000 right ascension (GROUP_RA)
+  21  F11.7  deg         21_DEC                    SGA-2020 group J2000 declination (GROUP_DEC)
+  22  F8.5   arcmin      22_GROUP_DIAMETER         SGA-2020 angular diameter encompassing group members (GROUP_DIAMETER)
+  23  A8     ---         23_BRICKNAME              DESI Legacy Imaging Surveys primary brick name (BRICKNAME)
+  24  F13.9  deg         24_RA                     SGA-2020 Tractor J2000 right ascension of galaxy centre (RA)
+  25  F13.9  deg         25_DEC                    SGA-2020 Tractor J2000 declination of galaxy centre (DEC)
+  26  F8.5   arcmin      26_D26                    SGA-2020 r-band major-axis diameter at 26 mag/arcsec2 (D26)
+  27  A4     ---         27_D26_REF                SGA-2020 D26 measurement source code: SB26, SB25, or LEDA (D26_REF)
+  28  F8.4   deg         28_PA                     SGA-2020 Tractor/elliptical major-axis position angle, E of N (PA)
+  29  F9.7   ---         29_BA                     SGA-2020 Tractor/elliptical minor-to-major axis ratio b/a (BA)
+  30  F6.2   deg         Calculated_Inclination_deg Disk inclination i from 29_BA assuming q0=0.20 (clipped at 90 deg if b/a<0.20)
+  31  F6.3   Mpc         Dist_Mpc                  Adopted physical distance (capped at D <= 71.6 Mpc)
+  32  A9     ---         Dist_Source               Distance provenance tier: CF4 (Cosmicflows-4 DM) or LEDA_Flow (H0=74.6)
+  33  F10.8  kpc/arcsec  kpc_per_arcsec            Angular-to-physical scale factor at Dist_Mpc
+  34  A5     ---         in_EGIDE                  Cross-match flag in EGIDE DESI edge-on catalog (all False; omitted)
+  35  A5     ---         in_EGIPS                  Cross-match flag in EGIPS Pan-STARRS1 edge-on catalog (True/False)
+  36  F7.5   arcsec/px   Pixscale_Used             DESI DR11 cutout pixel scale (0.262 arcsec/px native, or resampled for large D25)
+  37  F7.3   deg         PA_Catalog                Input SGA-2020 catalog position angle 28_PA, E of N
+  38  F7.3   deg         PA_FourierLaguerre        Refined z-band 2D Fourier-Laguerre (m=2, h_R=0.25*R25) PA, E of N
+  39  F6.3   deg         PA_Diff_deg               Absolute PA difference |PA_FL - PA_Catalog| prior to fallback guard
+  40  A5     ---         PA_Fallback_Flag          True if |Delta_PA| > 3.5 deg guard triggered and PA reverted to PA_Catalog
+  41  F6.3   px          Center_Shift_px           Iterative z-band nuclear centroid shift from SGA-2020 centre (px)
+  42  F6.4   ---         Masked_Frac               Fraction of total cutout pixels masked as NaN (stars + off-plane companions)
+  43  F6.4   ---         Spine_Masked_Frac         Fraction of inner disk spine (|x|<=0.85*R25, |z|<=6 px) masked as NaN
+  44  F6.2   ---         Disk_SNR_z                Median z-band signal-to-noise ratio across unmasked inner disk spine
+  45  A5     ---         Edge_Clipped_Flag         True if 0.85*R25 reaches within 5 px of the 1024x1024 cutout boundary
+  46  A38    ---         Step3_QC_Flag             Step 3 QC status: OK, or WARN: followed by LOW_SNR, STAR_ON_DISK, PA_FALLBACK, EDGE_CLIP, LARGE_SHIFT
+  47  A8     ---         BPX_Class                 Inner bulge morphology (0.12-0.36*R25): Box, Peanut, X-shaped, or Other
+  48  A10    ---         Disk_Morph                Step 3 preliminary outer-disk label: Corrugated, Warped, or Flat
+  49  I2     ---         Outer_Extrema             Step 3 raw outer-disk extremum count prior to Step 4 macro/edge filtering
+  50  F6.3   px          Outer_z0_Amp_px           Step 3 raw 95th-percentile outer-disk midplane excursion amplitude (px)
+  51  F6.4   kpc         Outer_z0_Amp_kpc          Step 3 raw 95th-percentile outer-disk midplane excursion amplitude (kpc)
+  52  I2     ---         M6_Companions_100kpc      Method 6 bound 3D companion count within R_proj <= 100 kpc and |dv| <= 500 km/s
+  53  I7     ---         M6_Closest_Companion_ID   SGA_ID of nearest bound 3D companion (NaN if M6_Companions_100kpc == 0)
+  54  F6.2   kpc         M6_Closest_Sep_kpc        Projected separation to nearest bound 3D companion (NaN if none)
+  55  F6.1   km/s        M6_Closest_DeltaV_kms     Line-of-sight velocity offset |dv| to nearest bound companion (NaN if none)
+  56  F6.4   ---         BPX_Shoulder_Ratio        Continuous inner-bulge vertical shoulder-to-peak log surface brightness ratio
+  57  F6.4   ---         BPX_Quad_Asym             Inner-bulge four-quadrant vertical log surface brightness asymmetry
+  58  F5.2   ---         Bulge_Concentration       Ratio of core (R<=0.15*R25) to disk (0.36-0.55*R25) z-band surface brightness
+  59  A15    ---         Other_Bulge_Subgroup      Sub-class of Other bulges: Classical_Bulge, No_Bulge, or Uncertain_Asym (q_asym>=0.32)
+  60  A22    ---         Morph_Detailed            Combined BPX_Class and Other_Bulge_Subgroup classification string
+  61  F6.4   mag         M1_gr_unsharp             Method 1 (g-r) unsharp-mask RMS colour dispersion across |z|<=0.12*R25
+  62  F6.4   ---         M2_z_fourier_m1           Method 2 mean normalized left-right z-band midplane flux asymmetry (|z|<=4 px)
+  63  F8.4   ---         M3_exp2d_resid            Method 3 sky-normalized RMS residual after 2D Gaussian disk smoothing (sigma=8 px)
+  64  F6.4   ---         M4_hz_slice_asym          Method 4 radial RMS of upper-vs-lower off-plane z-band flux asymmetry (+/-3 px)
+  65  F6.4   mag         M5_gz_color_m1            Method 5 radial RMS of vertical (g-z) colour gradient across outer disk
+  66  F6.4   px          M7_Tractor_Amp_px         Method 7 primary amplitude Az,85 (85th pct of |z0| at counted extrema, or 95th pct null trace)
+  67  F6.4   px          M7_Amp_Stat_Err_px        Monte Carlo photometric + sky/aperture jitter uncertainty on Az,85 (px)
+  68  F6.4   kpc         M7_Tractor_Amp_kpc        Method 7 primary physical wave amplitude Az,85 (kpc)
+  69  F6.4   kpc         M7_Amp_Stat_Err_kpc       Monte Carlo photometric + sky/aperture jitter uncertainty on Az,85 (kpc)
+  70  F6.4   kpc         M7_Amp_Sys_Err_kpc        Systematic distance + 0.015 kpc floor uncertainty on Az,85 (kpc)
+  71  F6.4   kpc         M7_Amp_Err_kpc            Total propagated quadrature uncertainty on Az,85 (kpc)
+  72  F6.4   kpc         M7_Amp_Max_kpc            Maximum |z0| across counted extrema (or unmasked trace if Null) (kpc)
+  73  F6.4   kpc         M7_Amp_RMS_kpc            Root-mean-square |z0| across unmasked outer-disk aperture (kpc)
+  74  F6.4   kpc         M7_Amp_Fit_kpc            Best-fit sinusoidal vertical amplitude A_z,fit (NaN if fit unconverged)
+  75  I2     ---         M7_N_Extrema              Number of validated alternating interior extrema N_ext
+  76  I2     ---         M7_Same_Sign_Intervals    Number of same-sign extremum intervals (crest-crest + trough-trough)
+  77  F6.3   kpc         M7_L_Meas_kpc             Total unmasked outer-disk radial baseline searched L_meas (kpc)
+  78  F5.1   px          M7_Wavelength_px          Dominant radial corrugation wavelength lambda (median same-sign spacing, px)
+  79  F6.3   kpc         M7_Wavelength_kpc         Dominant radial corrugation wavelength lambda (kpc; NaN if 0 intervals)
+  80  F6.3   kpc         M7_WL_Stat_Err_kpc        Monte Carlo + Gaussian localisation uncertainty on lambda (kpc)
+  81  F6.3   kpc         M7_WL_Sys_Err_kpc         Systematic distance + 0.15 kpc floor uncertainty on lambda (kpc)
+  82  F6.3   kpc         M7_WL_Err_kpc             Total propagated quadrature uncertainty on lambda (kpc)
+  83  A5     ---         M7_WL_Unconstrained       True if lambda unconstrained (<2 same-sign intervals, <2*FWHM, or err>=lambda)
+  84  A5     ---         M7_Is_Warp_Like           True if lambda > L_meas/1.5 (global m=1 warp regime excluded from detections)
+  85  F5.3   ---         M7_Top_Ext_Dominance      Fractional dominance of strongest extremum over second-strongest (0..1)
+  86  F5.3   ---         M7_In75_Amp_Ratio         Ratio of Az,85 measured inside 0.75*R25 to full 0.80*R25 aperture
+  87  I2     ---         M7_In75_N_Extrema         Number of counted alternating extrema inside 0.75*R25
+  88  F6.4   px          M7_Amp_Rin015_px          Sensitivity Az,85 for inner radius R_in = 0.15*R25 (px)
+  89  I2     ---         M7_Ext_Rin015             Counted extrema N_ext for inner radius R_in = 0.15*R25
+  90  F6.4   px          M7_Amp_Rin025_px          Sensitivity Az,85 for inner radius R_in = 0.25*R25 (px)
+  91  I2     ---         M7_Ext_Rin025             Counted extrema N_ext for inner radius R_in = 0.25*R25
+  92  F6.4   px          M7_Amp_Rin030_px          Sensitivity Az,85 for inner radius R_in = 0.30*R25 (px)
+  93  I2     ---         M7_Ext_Rin030             Counted extrema N_ext for inner radius R_in = 0.30*R25
+  94  F6.4   px          M7_Amp_Rin040_px          Sensitivity Az,85 for inner radius R_in = 0.40*R25 (px)
+  95  I2     ---         M7_Ext_Rin040             Counted extrema N_ext for inner radius R_in = 0.40*R25
+  96  F6.4   px          M8_Tractor_gz_Tension     Method 8 radial RMS difference between g- and z-band z0(x) traces (px)
+  97  F6.4   px          M7_Thresh_3MAD_px         Clean-QC non-parametric 3*sigma_MAD diagnostic level for M7 (0.3209 px)
+  98  F6.4   px          M8_Thresh_3MAD_px         Clean-QC non-parametric 3*sigma_MAD diagnostic level for M8 (0.1075 px)
+  99  F6.4   ---         M2_Thresh_3MAD            Clean-QC non-parametric 3*sigma_MAD diagnostic level for M2 (0.2584)
+ 100  F6.2   ---         S_MAD                     MAD-normalized M7 residual excess (M7_Tractor_Amp_px - median)/sigma_MAD
+ 101  F5.2   ---         S_Az                      Amplitude significance ratio S_Az = M7_Tractor_Amp_kpc / M7_Amp_Err_kpc
+ 102  F6.4   ---         p_FP_Grade                Simulation-calibrated smooth-disc false-positive rate (0.0062 Grade_A, 0.0162 Grade_B, NaN otherwise)
+ 103  A7     ---         Wave_Grade                Frozen classification grade: Grade_A (5), Grade_B (23), Grade_C (26), or Null (710)
+ 104  F5.3   ---         Stability_Fraction        Grade retention fraction across 30 PA/centre/mask perturbations (0..1)
+ 105  F6.4   kpc         Sigma_Az_Geom_kpc         Geometric alignment uncertainty on Az,85 from 30-draw perturbation suite (kpc)
+ 106  F4.2   px          M7_Calib_Thresh_px        Simulation-calibrated primary detection threshold (0.75 px)
+ 107  A65    ---         Grade_Reason              Rule explanation: A:, B (B1_low_SAz/B2_ext_edge):, C-QC:, or Null: M7=<r>xTM7 (Note 5)
+ 108  F6.4   kpc         Az_UpperLimit_kpc         Per-galaxy 0.75 px physical amplitude upper limit for Null disks (NaN for detections)
+ 109  A8     ---         Mechanism_Stability_Flag  Multi-band/model-free stability for detections: stable (15), marginal (11), unstable (2), NaN if Null/C
+ 110  F5.3   ---         Amp_g_over_z              Identical-aperture g-to-z wave amplitude ratio Az(g)/Az(z) (detections only)
+ 111  F5.3   ---         Amp_r_over_z              Identical-aperture r-to-z wave amplitude ratio Az(r)/Az(z) (detections only)
+ 112  F5.3   ---         Trace_rho_r_z             Spearman rank correlation between r- and z-band z0(x) traces (detections only)
+--------------------------------------------------------------------------------
+Notes:
+  (1) Missing/unmeasured wavelengths, companion parameters, or non-detection
+      mechanism diagnostics are encoded as empty CSV fields (NaN).
+  (2) Columns 1-29 originate from the Siena Galaxy Atlas 2020 (SGA-2020 v3.0;
+      Moustakas et al. 2023, ApJS, 269, 3); official SGA-2020 FITS column names
+      corresponding to NN-prefixed labels are given in parentheses.
+  (3) Step3_QC_Flag values: 'OK' passes all five automated alignment/image
+      checks; 'WARN:' joins active flags among LOW_SNR (Disk_SNR_z < 5.0),
+      STAR_ON_DISK (Spine_Masked_Frac > 0.25), PA_FALLBACK (|Delta_PA| > 3.5 deg,
+      reverted to 28_PA), EDGE_CLIP (0.85*R25 within 5 px of cutout edge), and
+      LARGE_SHIFT (nuclear centroid shift > 8.0 px).
+  (4) Frozen classification counts on the clean-QC denominator (N_clean = 478;
+      Step3_QC_Flag == OK and Disk_SNR_z >= 10.0) and full sample (N_tot = 764):
+      Grade_A (N=5; multi-band/azimuthally confirmed, Next>=4, SAz>=2.0, Dom<0.50,
+      In75>=0.70, Stab>=0.75), Grade_B (N=23; single-band confirmed, Next>=3),
+      Grade_C (N=26; candidate wave failing QC/SNR), and Null (N=710 total;
+      N=450 clean-QC below 0.75 px threshold, Next<3, or warp-like lambda>L/1.5).
+  (5) Grade_Reason formats: A: M7>=0.75px & Next>=4 & SAz>=2.0 & Dom<0.50 & In75>=0.70
+      & Stab>=0.75 (N=5); B (<subcode>): M7>=0.75px & Next>=3 & QC_OK (N=23, where
+      B1_low_SAz means SAz<2.0 and B2_ext_edge means Next=3 or Dom/In75/Stab
+      gold criteria unmet); C-QC: <Step3_QC_Flag> (N=26, failing Step3_QC_Flag==OK or
+      Disk_SNR_z>=10.0); and Null: M7=<ratio>xTM7 (N=710, ratio = M7_Tractor_Amp_px/0.75).
+================================================================================

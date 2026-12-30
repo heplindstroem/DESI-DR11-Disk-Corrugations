@@ -1,51 +1,118 @@
-# CDS / VizieR Machine-Readable Catalog Documentation (`README_CDS.md`)
+# CDS Machine-Readable Catalogue Schema (`CDS_DESI_DR11_Corrugations_N764.csv`)
 
-**Title:** Vertical Disk Corrugations in Edge-On Galaxies with DESI DR11: Resolution-Limited Census, $3\sigma_{\mathrm{MAD}}$ Catalog, and Environmental Drivers  
-**Author:** Hans E. P. Lindstr{\o}m  
-**Journal:** *Astronomy & Astrophysics* (2026)  
-**Catalog File:** `CDS_DESI_DR11_Corrugations_N764.csv` (Comma-Separated Values, UTF-8, `764` data rows + `1` header row, `27` columns)
+Total rows: 764 | Total columns: 112
 
----
-
-## Byte-by-Byte / Column-by-Column Description of `CDS_DESI_DR11_Corrugations_N764.csv`
-
-*Missing / undefined numeric values (e.g., `M6_Closest_Sep_kpc` when `M6_Companions_100kpc = 0`, or `M7_Wavelength_kpc` / `M7_WL_Err_kpc` when `M7_Coherent_Crests < 3` on sub-threshold `Null` disks) are represented by empty strings (`""` / `NaN`) in CSV format.*
-
-| Col | Format | Units | Label | Explanations |
-|---:|:---|:---|:---|:---|
-| 1 | `I7` | --- | `01_SGA_ID` | Unique integer galaxy identifier from the Siena Galaxy Atlas 2020 (SGA-2020; Moustakas et al. 2023) |
-| 2 | `A16` | --- | `02_SGA_GALAXY` | Standard SGA-2020 designation (`SGA-2020 <ID>`) |
-| 3 | `A26` | --- | `03_GALAXY` | Primary common or survey galaxy name (NGC, IC, UGC, ESO, PGC, or SDSS designation) from SGA-2020 / HyperLEDA |
-| 4 | `F14.10` | `deg` | `24_RA` | Right Ascension (J2000, ICRS) from SGA-2020 |
-| 5 | `F14.10` | `deg` | `25_DEC` | Declination (J2000, ICRS) from SGA-2020 |
-| 6 | `F6.3` | `Mpc` | `Dist_Mpc` | Adopted luminosity/metric distance ($D \le 71.600~\mathrm{Mpc}$ horizon) |
-| 7 | `A9` | --- | `Dist_Source` | Distance calibration source: `CF4` (Cosmicflows-4 redshift-independent distance modulus; Tully et al. 2023) or `LEDA_Flow` (HyperLEDA Virgo-infall flow distance adopting $H_0 = 74.6~\mathrm{km\,s^{-1}\,Mpc^{-1}}$; Makarov et al. 2014) |
-| 8 | `F9.6` | `arcmin` | `09_D25_LEDA` | Isophotal major-axis diameter $D_{25}$ at $\mu_B = 25~\mathrm{mag\,arcsec^{-2}}$ from HyperLEDA / SGA-2020 |
-| 9 | `F9.5` | `deg` | `28_PA` | Catalog major-axis position angle (East of North) from SGA-2020 DR9 |
-| 10 | `F7.3` | `deg` | `PA_FourierLaguerre` | Refined major-axis position angle (East of North) measured on DESI DR11 $z$-band via 2D $m=2$ Fourier--Laguerre projection (subject to $\vert\Delta\mathrm{PA}\vert \le 3.5^\circ$ sanity bound) |
-| 11 | `A8` | --- | `BPX_Class` | Inner bulge morphology ($0.12 \le R/R_{25} \le 0.36$): `Box`, `Peanut`, `X-shaped`, or `Other` (unbuckled) |
-| 12 | `F6.2` | --- | `Disk_SNR_z` | Median per-pixel signal-to-noise ratio across the outer stellar disk ($0.36 \le R/R_{25} \le 0.80$) in DESI DR11 $z$-band |
-| 13 | `A34` | --- | `Step3_QC_Flag` | Automated Stage 3 image quality-control flag (`OK` or warning codes: `LOW_SNR`, `STAR_ON_DISK`, `PA_FALLBACK`, `EDGE_CLIP`, `LARGE_SHIFT`) |
-| 14 | `I2` | --- | `M6_Companions_100kpc` | Method 6 count of bound 3D spectroscopic neighbors within $R_{\mathrm{proj}} \le 100~\mathrm{kpc}$ and $\vert\Delta v\vert \le 500~\mathrm{km\,s^{-1}}$ in SGA-2020 |
-| 15 | `F6.2` | `kpc` | `M6_Closest_Sep_kpc` | Projected physical separation to the nearest bound 3D companion (blank if `M6_Companions_100kpc = 0`) |
-| 16 | `A5` | --- | `in_EGIPS` | Informational cross-match flag (`True`/`False`) indicating membership in the Pan-STARRS EGIPS catalog (Makarov et al. 2022) |
-| 17 | `A7` | --- | `Wave_Grade` | Final corrugation detection tier: `Grade_A` ($N=10$, gold-standard multi-method), `Grade_B` ($N=100$, clean-QC single-band confirmed), `Grade_C` ($N=99$, quality-flagged candidate), or `Null` ($N=555$, sub-threshold disk) |
-| 18 | `F6.4` | `pix` | `M7_Tractor_Amp_px` | Method 7 vertical midplane wave amplitude $A_z$ in native DESI pixels ($0.262\arcsec\,\mathrm{px}^{-1}$) evaluated on the PSF-scale trace at validated extrema |
-| 19 | `F6.4` | `pix` | `M7_Amp_Err_px` | Photometric $1\sigma$ uncertainty on $A_z$ in pixels derived via $500$ inverse-variance (`Z_IVAR`) Monte Carlo realizations ($1.4826 \times \mathrm{MAD}$) |
-| 20 | `F6.4` | `kpc` | `M7_Tractor_Amp_kpc` | Physical vertical midplane wave amplitude $A_z$ in kiloparsecs |
-| 21 | `F6.4` | `kpc` | `M7_Amp_Err_kpc` | Total $1\sigma$ uncertainty on physical wave amplitude $A_z$, combining photometric Monte Carlo error and fractional distance uncertainty in quadrature |
-| 22 | `F6.4` | `kpc` | `Az_UpperLim_kpc` | Physical vertical wave amplitude $A_z$ for detections (`Grade_A/B/C`) or $3\sigma_{\mathrm{MAD}}$ ($0.7902~\mathrm{px}$) physical upper limit for sub-threshold `Null` disks |
-| 23 | `I2` | --- | `M7_Coherent_Crests` | Number of validated alternating positive/negative vertical wave extrema ($N_{\mathrm{crests}}$) across the outer disk ($N_{\mathrm{crests}} \ge 3$ required for wave detection) |
-| 24 | `F6.3` | `kpc` | `M7_Wavelength_kpc` | Dominant full radial corrugation wavelength $\lambda = 2\,\langle\Delta R_{\mathrm{ext}}\rangle$ in kiloparsecs (blank if `M7_Coherent_Crests < 3`) |
-| 25 | `F6.3` | `kpc` | `M7_WL_Err_kpc` | Total $1\sigma$ uncertainty on radial wavelength $\lambda$, combining $500$-realization Monte Carlo peak-localization scatter and distance uncertainty in quadrature |
-| 26 | `F5.2` | --- | `M7_Wave_SNR` | Wave detection signal-to-noise ratio relative to the non-parametric $\sigma_{\mathrm{MAD}} = 0.2049~\mathrm{px}$ zero-point dispersion |
-| 27 | `F6.4` | `pix` | `M8_Tractor_gz_Tension` | Method 8 multi-band ($g - z$) *Tractor* vertical geometric tension metric ($3\sigma_{\mathrm{MAD}} = 0.0873~\mathrm{px}$) |
-
----
-
-## Summary Statistics of Frozen Catalog (`N = 764`)
-
-- **`Grade_A`:** `10` galaxies (`1.3%`) — Median $A_z = 0.126~\mathrm{kpc}$, Median $\lambda = 3.67~\mathrm{kpc}$, Median $\mathrm{SNR}_z = 69.7$
-- **`Grade_B`:** `100` galaxies (`13.1%`) — Median $A_z = 0.077~\mathrm{kpc}$, Median $\lambda = 6.59~\mathrm{kpc}$, Median $\mathrm{SNR}_z = 31.8$
-- **`Grade_C`:** `99` galaxies (`13.0%`) — Median $A_z = 0.073~\mathrm{kpc}$, Median $\lambda = 3.85~\mathrm{kpc}$, Median $\mathrm{SNR}_z = 11.6$
-- **`Null`:** `555` galaxies (`72.6%`) — Median $A_z = 0.007~\mathrm{kpc}$, Median $\mathrm{SNR}_z = 23.0$
+| # | Column Name | Data Type |
+|---:|:---|:---|
+| 1 | `01_SGA_ID` | `int64` |
+| 2 | `02_SGA_GALAXY` | `object` |
+| 3 | `03_GALAXY` | `object` |
+| 4 | `04_PGC` | `int64` |
+| 5 | `05_RA_LEDA` | `float64` |
+| 6 | `06_EC_LEDA` | `float64` |
+| 7 | `07_MORPHTYPE` | `object` |
+| 8 | `08_PA_LEDA` | `float64` |
+| 9 | `09_D25_LEDA` | `float64` |
+| 10 | `10_BA_LEDA` | `float64` |
+| 11 | `11_Z_LEDA` | `float64` |
+| 12 | `12_SB_D25_LEDA` | `float64` |
+| 13 | `13_MAG_LEDA` | `float64` |
+| 14 | `14_BYHAND` | `object` |
+| 15 | `15_REF` | `object` |
+| 16 | `16_GROUP_ID` | `int64` |
+| 17 | `17_GROUP_NAME` | `object` |
+| 18 | `18_GROUP_MULT` | `int64` |
+| 19 | `19_GROUP_PRIMARY` | `object` |
+| 20 | `20_GROUP_RA` | `float64` |
+| 21 | `21_DEC` | `float64` |
+| 22 | `22_GROUP_DIAMETER` | `float64` |
+| 23 | `23_BRICKNAME` | `object` |
+| 24 | `24_RA` | `float64` |
+| 25 | `25_DEC` | `float64` |
+| 26 | `26_D26` | `float64` |
+| 27 | `27_D26_REF` | `object` |
+| 28 | `28_PA` | `float64` |
+| 29 | `29_BA` | `float64` |
+| 30 | `Calculated_Inclination_deg` | `float64` |
+| 31 | `Dist_Mpc` | `float64` |
+| 32 | `Dist_Source` | `object` |
+| 33 | `kpc_per_arcsec` | `float64` |
+| 34 | `in_EGIDE` | `bool` |
+| 35 | `in_EGIPS` | `bool` |
+| 36 | `Pixscale_Used` | `float64` |
+| 37 | `PA_Catalog` | `float64` |
+| 38 | `PA_FourierLaguerre` | `float64` |
+| 39 | `PA_Diff_deg` | `float64` |
+| 40 | `PA_Fallback_Flag` | `bool` |
+| 41 | `Center_Shift_px` | `float64` |
+| 42 | `Masked_Frac` | `float64` |
+| 43 | `Spine_Masked_Frac` | `float64` |
+| 44 | `Disk_SNR_z` | `float64` |
+| 45 | `Edge_Clipped_Flag` | `bool` |
+| 46 | `Step3_QC_Flag` | `object` |
+| 47 | `BPX_Class` | `object` |
+| 48 | `Disk_Morph` | `object` |
+| 49 | `Outer_Extrema` | `int64` |
+| 50 | `Outer_z0_Amp_px` | `float64` |
+| 51 | `Outer_z0_Amp_kpc` | `float64` |
+| 52 | `M6_Companions_100kpc` | `int64` |
+| 53 | `M6_Closest_Companion_ID` | `float64` |
+| 54 | `M6_Closest_Sep_kpc` | `float64` |
+| 55 | `M6_Closest_DeltaV_kms` | `float64` |
+| 56 | `BPX_Shoulder_Ratio` | `float64` |
+| 57 | `BPX_Quad_Asym` | `float64` |
+| 58 | `Bulge_Concentration` | `float64` |
+| 59 | `Other_Bulge_Subgroup` | `object` |
+| 60 | `Morph_Detailed` | `object` |
+| 61 | `M1_gr_unsharp` | `float64` |
+| 62 | `M2_z_fourier_m1` | `float64` |
+| 63 | `M3_exp2d_resid` | `float64` |
+| 64 | `M4_hz_slice_asym` | `float64` |
+| 65 | `M5_gz_color_m1` | `float64` |
+| 66 | `M7_Tractor_Amp_px` | `float64` |
+| 67 | `M7_Amp_Stat_Err_px` | `float64` |
+| 68 | `M7_Tractor_Amp_kpc` | `float64` |
+| 69 | `M7_Amp_Stat_Err_kpc` | `float64` |
+| 70 | `M7_Amp_Sys_Err_kpc` | `float64` |
+| 71 | `M7_Amp_Err_kpc` | `float64` |
+| 72 | `M7_Amp_Max_kpc` | `float64` |
+| 73 | `M7_Amp_RMS_kpc` | `float64` |
+| 74 | `M7_Amp_Fit_kpc` | `float64` |
+| 75 | `M7_N_Extrema` | `int64` |
+| 76 | `M7_Same_Sign_Intervals` | `int64` |
+| 77 | `M7_L_Meas_kpc` | `float64` |
+| 78 | `M7_Wavelength_px` | `float64` |
+| 79 | `M7_Wavelength_kpc` | `float64` |
+| 80 | `M7_WL_Stat_Err_kpc` | `float64` |
+| 81 | `M7_WL_Sys_Err_kpc` | `float64` |
+| 82 | `M7_WL_Err_kpc` | `float64` |
+| 83 | `M7_WL_Unconstrained` | `bool` |
+| 84 | `M7_Is_Warp_Like` | `bool` |
+| 85 | `M7_Top_Ext_Dominance` | `float64` |
+| 86 | `M7_In75_Amp_Ratio` | `float64` |
+| 87 | `M7_In75_N_Extrema` | `int64` |
+| 88 | `M7_Amp_Rin015_px` | `float64` |
+| 89 | `M7_Ext_Rin015` | `int64` |
+| 90 | `M7_Amp_Rin025_px` | `float64` |
+| 91 | `M7_Ext_Rin025` | `int64` |
+| 92 | `M7_Amp_Rin030_px` | `float64` |
+| 93 | `M7_Ext_Rin030` | `int64` |
+| 94 | `M7_Amp_Rin040_px` | `float64` |
+| 95 | `M7_Ext_Rin040` | `int64` |
+| 96 | `M8_Tractor_gz_Tension` | `float64` |
+| 97 | `M7_Thresh_3MAD_px` | `float64` |
+| 98 | `M8_Thresh_3MAD_px` | `float64` |
+| 99 | `M2_Thresh_3MAD` | `float64` |
+| 100 | `S_MAD` | `float64` |
+| 101 | `S_Az` | `float64` |
+| 102 | `p_FP_Grade` | `float64` |
+| 103 | `Wave_Grade` | `object` |
+| 104 | `Stability_Fraction` | `float64` |
+| 105 | `Sigma_Az_Geom_kpc` | `float64` |
+| 106 | `M7_Calib_Thresh_px` | `float64` |
+| 107 | `Grade_Reason` | `object` |
+| 108 | `Az_UpperLimit_kpc` | `float64` |
+| 109 | `Mechanism_Stability_Flag` | `object` |
+| 110 | `Amp_g_over_z` | `float64` |
+| 111 | `Amp_r_over_z` | `float64` |
+| 112 | `Trace_rho_r_z` | `float64` |

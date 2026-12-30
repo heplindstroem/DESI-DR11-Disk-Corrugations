@@ -4,9 +4,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WORK_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "data"))
 
 # Input Reference Catalogs (update paths if regenerating Step 1 from raw catalogs)
-SGA_FITS_PATH = r"D:\AstWarp\data\SGA-2020.fits"
-CF4_TABLE_PATH = r"D:\AstWarp\data\cf4_distances.csv"
-EGIPS_CSV_PATH = r"D:\AstWarp\data\egips_catalog.csv"
+SGA_FITS_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "catalog"))
+CF4_TABLE_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "catalog"))
+EGIPS_CSV_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "catalog"))
 
 # Production Pipeline CSV Products
 MASTER_CATALOG_CSV = os.path.join(WORK_DIR, "sga_master_sample.csv")
